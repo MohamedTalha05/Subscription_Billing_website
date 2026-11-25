@@ -261,6 +261,35 @@ export const SITE_ROUTES: RouteMeta[] = [
     changefreq: 'yearly',
     priority: 0.2,
   },
+  {
+    // Email-campaign landing page for LTD customers. Hidden on purpose: noindex keeps it out of
+    // search, sitemap.xml and llms.txt, and it must not be added to the header or footer.
+    path: '/ltd/',
+    name: 'For LTD customers',
+    title: 'E-Invoicing & Subscription Billing for LTD Customers',
+    description:
+      'Still generating invoices manually? Automate invoice generation with E-Invoicing and Subscription Billing. LTD plans from €149, paid once.',
+    noindex: true,
+  },
+  {
+    // Second LTD email ("Why create invoices manually?"). Hidden like /ltd/: noindex, not in header or footer.
+    path: '/ltd/benefits/',
+    name: 'Why automate invoicing',
+    title: 'Why Create Invoices Manually? | Subscription Billing',
+    description:
+      'The benefits of automating invoices with E-Invoicing and Subscription Billing for LTD customers: less manual work, fewer errors, e-invoicing ready.',
+    noindex: true,
+  },
+  {
+    // LTD plans (one-time prices for LTD customers only). Hidden like /ltd/: noindex, not in header,
+    // footer or the public pricing page; only the LTD pages and emails link here.
+    path: '/ltd/pricing/',
+    name: 'LTD pricing',
+    title: 'LTD Plans: Start, Business and Scale | Subscription Billing',
+    description:
+      'One-time LTD plans for existing LTD customers: Start, Business and Scale, with a monthly e-invoice allowance from 150 to 2,500 e-invoices.',
+    noindex: true,
+  },
 ];
 
 

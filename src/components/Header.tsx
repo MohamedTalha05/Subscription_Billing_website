@@ -192,6 +192,8 @@ export function Header() {
   const nav = resolveNav(lang);
   const signIn = lang === 'de' ? 'Anmelden' : 'Sign In';
   const trial = lang === 'de' ? 'Kostenlos starten' : 'Start Free Trial';
+  // LTD customers have no free plan, so the LTD campaign pages don't offer the free trial.
+  const showTrial = !normalizePath(pathname).startsWith('/ltd/');
 
   useEffect(() => {
     setMobileOpen(false);
@@ -235,9 +237,11 @@ export function Header() {
           <SmartLink to={LINKS.signIn} className="text-[1.0625rem] font-semibold text-body transition hover:text-fg">
             {signIn}
           </SmartLink>
-          <ButtonLink to={LINKS.trial} size="md">
-            {trial}
-          </ButtonLink>
+          {showTrial && (
+            <ButtonLink to={LINKS.trial} size="md">
+              {trial}
+            </ButtonLink>
+          )}
         </div>
 
         <button
@@ -292,9 +296,11 @@ export function Header() {
             )}
             <LanguageSwitch className="mt-6" />
             <div className="mt-6 flex flex-col gap-3">
-              <ButtonLink to={LINKS.trial} size="md">
-                {trial}
-              </ButtonLink>
+              {showTrial && (
+                <ButtonLink to={LINKS.trial} size="md">
+                  {trial}
+                </ButtonLink>
+              )}
               <ButtonLink to={LINKS.signIn} size="md" variant="ghost">
                 {signIn}
               </ButtonLink>

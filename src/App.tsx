@@ -24,6 +24,9 @@ import ImpressumPage from './pages/ImpressumPage';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
 import NotFoundPage from './pages/NotFoundPage';
+import LtdPage from './pages/LtdPage';
+import LtdBenefitsPage from './pages/LtdBenefitsPage';
+import LtdPricingPage from './pages/LtdPricingPage';
 import { REDIRECTS } from './seo/routes';
 
 /**
@@ -57,6 +60,10 @@ export default function App() {
         <Route path="impressum" element={<ImpressumPage />} />
         <Route path="terms" element={<TermsPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
+        {/* Hidden email-campaign pages (noindex, not linked from the site). */}
+        <Route path="ltd" element={<LtdPage />} />
+        <Route path="ltd/benefits" element={<LtdBenefitsPage />} />
+        <Route path="ltd/pricing" element={<LtdPricingPage />} />
         {Object.entries(REDIRECTS).map(([from, to]) => (
           <Route key={from} path={from.replace(/^\/|\/$/g, '')} element={<Navigate to={to} replace />} />
         ))}

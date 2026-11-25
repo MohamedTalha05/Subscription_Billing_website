@@ -206,6 +206,7 @@ const SCREEN_SIZES: Record<string, { width: number; height: number }> = {
   '/screens/dashboard.webp': { width: 595, height: 356 },
   '/screens/billing.webp': { width: 1174, height: 718 },
   '/screens/gdpr.webp': { width: 1466, height: 900 },
+  '/screens/einvoicing-dashboard.webp': { width: 1600, height: 1146 },
 };
 
 export function BrowserFrame({
@@ -246,6 +247,8 @@ export const SCREENS = {
   dashboard: '/screens/dashboard.webp',
   billing: '/screens/billing.webp',
   gdpr: '/screens/gdpr.webp',
+  /** E-Invoicing overview with the Pending invoices table. Customer names, amounts and invoice numbers are demo data. */
+  eInvoicingDashboard: '/screens/einvoicing-dashboard.webp',
 } as const;
 
 /* ---------- People ---------- */
