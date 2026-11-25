@@ -7,9 +7,8 @@
  */
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { CtaPanel, Eyebrow } from '../components/ui';
+import { Eyebrow } from '../components/ui';
 import { LtdPlanCards } from '../components/LtdPlans';
-import { LINKS } from '../config';
 
 export default function LtdPricingPage() {
   return (
@@ -44,14 +43,6 @@ export default function LtdPricingPage() {
           </Link>
         </div>
       </section>
-
-      <CtaPanel
-        eyebrow="Not sure which plan fits?"
-        title="Talk it through with our team."
-        subtitle="Tell us how many invoices you send and who needs access, and we’ll point you to the right plan in a 20-minute call."
-        primary={{ label: 'Book a Demo', to: LINKS.demo }}
-        secondary={{ label: 'See E-Invoicing Features', to: '/e-invoicing/#features' }}
-      />
     </>
   );
 }

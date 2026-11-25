@@ -5,15 +5,16 @@
  * sitemap.xml, llms.txt and llms-full.txt) and nothing on the website links to it.
  * Keep it that way: don't add it to NAV or FOOTER_COLUMNS in src/config.ts.
  */
-import { Link } from 'react-router-dom';
-import { ArrowRight, Clock, FileCheck2, Repeat, ShieldCheck } from 'lucide-react';
+import { Clock, FileCheck2, Repeat, ShieldCheck } from 'lucide-react';
 import { BrowserFrame, ButtonLink, CheckList, CtaPanel, Eyebrow, SCREENS, SectionHeader } from '../components/ui';
 import { StatusPill } from '../components/einvoicing';
 import { LTD_PRICING_PATH } from '../components/LtdPlans';
-import { LINKS } from '../config';
 
-/** Where "Explore the Module" leads: the feature list on the E-Invoicing page. */
-const E_INVOICING_FEATURES = '/e-invoicing/#features';
+/**
+ * "Explore the Module" stays on this page. LTD pages never link to the public product or pricing
+ * pages: those show the subscription plans and free trial, which don't apply to LTD customers.
+ */
+const MODULES = '/ltd/#ltd-modules';
 
 const PAINS = [
   {
@@ -58,17 +59,12 @@ export default function LtdPage() {
             schedule, and send e-invoices that meet German rules, without changing your accounting software.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to={E_INVOICING_FEATURES}>Explore the Module</ButtonLink>
-            <ButtonLink to={LINKS.demo} variant="ghost">
-              Book a Demo
+            <ButtonLink to={MODULES}>Explore the Module</ButtonLink>
+            <ButtonLink to={LTD_PRICING_PATH} variant="ghost">
+              See LTD Pricing
             </ButtonLink>
           </div>
-          <p className="mt-4 text-sm text-muted">
-            LTD plans from €149, paid once ·{' '}
-            <Link to={LTD_PRICING_PATH} className="link-mint">
-              See the plans
-            </Link>
-          </p>
+          <p className="mt-4 text-sm text-muted">LTD plans from €149, paid once</p>
         </div>
         <BrowserFrame
           src={SCREENS.eInvoicingDashboard}
@@ -112,9 +108,6 @@ export default function LtdPage() {
                   '150 to 2,500 e-invoices a month on LTD plans',
                 ]}
               />
-              <Link to="/e-invoicing/" className="link-mint mt-7 inline-flex items-center gap-1">
-                See how E-Invoicing works <ArrowRight size={16} aria-hidden="true" />
-              </Link>
             </article>
             <article className="card flex flex-col p-8">
               <span className="icon-tile">
@@ -131,9 +124,6 @@ export default function LtdPage() {
                   'EU VAT IDs checked at checkout',
                 ]}
               />
-              <Link to="/subscription-billing/" className="link-mint mt-7 inline-flex items-center gap-1">
-                See how Subscription Billing works <ArrowRight size={16} aria-hidden="true" />
-              </Link>
             </article>
           </div>
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-mint/40 bg-highlight/30 p-7 sm:flex-row sm:items-center sm:justify-between">
@@ -166,9 +156,9 @@ export default function LtdPage() {
       <CtaPanel
         eyebrow="For LTD customers"
         title="Stop typing invoices. Start sending them automatically."
-        subtitle="LTD plans start at €149, paid once. Prefer a walkthrough? Book 20 minutes with our team."
-        primary={{ label: 'Explore the Module', to: E_INVOICING_FEATURES }}
-        secondary={{ label: 'See LTD Pricing', to: LTD_PRICING_PATH }}
+        subtitle="LTD plans start at €149, paid once, and your monthly e-invoice allowance renews every month."
+        primary={{ label: 'See LTD Pricing', to: LTD_PRICING_PATH }}
+        secondary={{ label: 'Why Automate Invoicing', to: '/ltd/benefits/' }}
       />
     </>
   );

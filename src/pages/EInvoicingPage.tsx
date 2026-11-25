@@ -174,7 +174,6 @@ export default function EInvoicingPage() {
         </div>
       </section>
 
-      {/* Linked as /e-invoicing/#features (e.g. from the LTD landing page). */}
       <section id="features" className="border-t border-line">
         <div className="container-x py-20 sm:py-24">
           <SectionHeader eyebrow={c.getEyebrow} title={c.getTitle} lead={c.getLead} />

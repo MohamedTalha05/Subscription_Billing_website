@@ -9,11 +9,13 @@
  */
 import { CalendarCheck, Check, Clock, FileCheck2, Link2, RefreshCw, ShieldCheck, X } from 'lucide-react';
 import { BrowserFrame, ButtonLink, CtaPanel, Eyebrow, SCREENS, SectionHeader } from '../components/ui';
-import { LINKS } from '../config';
 import { LTD_PRICING_PATH } from '../components/LtdPlans';
 
-/** The E-Invoicing feature list, for readers who want detail before signing up. */
-const E_INVOICING_FEATURES = '/e-invoicing/#features';
+/**
+ * The modules section of the LTD landing page. LTD pages never link to the public product or pricing
+ * pages: those show the subscription plans and free trial, which don't apply to LTD customers.
+ */
+const MODULES = '/ltd/#ltd-modules';
 
 const BENEFITS = [
   {
@@ -96,8 +98,8 @@ export default function LtdBenefitsPage() {
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink to={LTD_PRICING_PATH}>See LTD Pricing</ButtonLink>
-            <ButtonLink to={E_INVOICING_FEATURES} variant="ghost">
-              See E-Invoicing Features
+            <ButtonLink to={MODULES} variant="ghost">
+              Explore the Modules
             </ButtonLink>
           </div>
           <p className="mt-4 text-sm text-muted">LTD plans from €149, paid once</p>
@@ -181,9 +183,9 @@ export default function LtdBenefitsPage() {
       <CtaPanel
         eyebrow="For LTD customers"
         title="Let your next invoice create itself."
-        subtitle="LTD plans start at €149, paid once. Prefer a walkthrough? Book 20 minutes with our team."
+        subtitle="LTD plans start at €149, paid once, and your monthly e-invoice allowance renews every month."
         primary={{ label: 'See LTD Pricing', to: LTD_PRICING_PATH }}
-        secondary={{ label: 'Book a Demo', to: LINKS.demo }}
+        secondary={{ label: 'Explore the Modules', to: MODULES }}
       />
     </>
   );
