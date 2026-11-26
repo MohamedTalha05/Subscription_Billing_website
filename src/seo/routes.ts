@@ -268,16 +268,16 @@ export const SITE_ROUTES: RouteMeta[] = [
     name: 'For LTD customers',
     title: 'E-Invoicing & Subscription Billing for LTD Customers',
     description:
-      'Still generating invoices manually? Automate invoice generation with E-Invoicing and Subscription Billing. LTD plans from €149, paid once.',
+      'Still sending PDF invoices? Turn the invoices your MYFUNDBOX account creates into XRechnung and ZUGFeRD e-invoices. LTD plans from €149, paid once, excl. VAT.',
     noindex: true,
   },
   {
     // Second LTD email ("Why create invoices manually?"). Hidden like /ltd/: noindex, not in header or footer.
     path: '/ltd/benefits/',
-    name: 'Why automate invoicing',
-    title: 'Why Create Invoices Manually? | Subscription Billing',
+    name: 'LTD benefits',
+    title: 'Why Send PDFs When You Can Send E-Invoices? | LTD',
     description:
-      'The benefits of automating invoices with E-Invoicing and Subscription Billing for LTD customers: less manual work, fewer errors, e-invoicing ready.',
+      'Turn the invoices your MYFUNDBOX account creates into validated XRechnung and ZUGFeRD e-invoices: features, a product walkthrough and PDF vs e-invoice.',
     noindex: true,
   },
   {
@@ -287,7 +287,7 @@ export const SITE_ROUTES: RouteMeta[] = [
     name: 'LTD pricing',
     title: 'LTD Plans: Start, Business and Scale | Subscription Billing',
     description:
-      'One-time LTD plans for existing LTD customers: Start, Business and Scale, with a monthly e-invoice allowance from 150 to 2,500 e-invoices.',
+      'Add e-invoicing to your lifetime deal: Start, Business and Scale, paid once (excl. VAT), 150 to 2,500 e-invoices a month. Offer ends 15 December.',
     noindex: true,
   },
 ];

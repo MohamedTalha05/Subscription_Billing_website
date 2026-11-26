@@ -4,14 +4,56 @@
  * Keep these hidden from the public site. Use them only on the LTD email-campaign pages
  * (/ltd/, /ltd/benefits/ and /ltd/pricing/, all noindex and unlinked from the site), never on the
  * public pricing page, in structured data, llms.txt or the FAQ. LTD customers have no free plan,
- * so don't pair these with "start free" copy. "Select plan" opens the app, where LTD customers
- * sign in to their existing account to upgrade.
+ * so don't pair these with "start free" copy. "Select plan" opens that plan's MYFUNDBOX checkout
+ * (checkoutUrl), where the customer pays with the email of their existing account.
  */
+import { useEffect, useState } from 'react';
 import { ButtonLink, CheckList } from './ui';
-import { LINKS } from '../config';
 
 /** The LTD pricing page. Landing and benefits pages link here. */
 export const LTD_PRICING_PATH = '/ltd/pricing/';
+
+/**
+ * Last day of the LTD offer. Update this one date to extend or rerun the campaign; every LTD page
+ * reads it from here.
+ */
+export const LTD_OFFER_ENDS = '2026-12-15';
+export const LTD_OFFER_ENDS_TEXT = new Date(`${LTD_OFFER_ENDS}T12:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** Short line shown under LTD calls to action. LTD prices exclude VAT, which is added at checkout. */
+export const LTD_PRICE_NOTE = `LTD plans from €149, paid once, excl. VAT · Offer ends ${LTD_OFFER_ENDS_TEXT}`;
+
+/** Shown in place of the offer once it has ended. */
+export const LTD_ENDED_NOTE = `The LTD offer ended on ${LTD_OFFER_ENDS_TEXT}.`;
+
+/** The offer runs to the end of LTD_OFFER_ENDS, German time (CET, UTC+1 in December). */
+const LTD_OFFER_ENDS_AT = new Date(`${LTD_OFFER_ENDS}T23:59:59+01:00`).getTime();
+
+/**
+ * True once the LTD offer has ended. The pages are prerendered at build time, so the check runs in
+ * the visitor's browser: the first render always shows the offer (matching the prebuilt HTML), and
+ * the page switches to "offer ended" as soon as it loads after the deadline, or at the deadline
+ * itself if the page is open at that moment. No rebuild or deploy is needed when the offer ends.
+ */
+export function useLtdOfferEnded(): boolean {
+  const [ended, setEnded] = useState(false);
+  useEffect(() => {
+    const check = () => setEnded(Date.now() > LTD_OFFER_ENDS_AT);
+    check();
+    const msLeft = LTD_OFFER_ENDS_AT - Date.now();
+    // setTimeout only accepts delays up to ~24.8 days; longer waits are covered by the check on load.
+    if (msLeft > 0 && msLeft < 2 ** 31 - 1) {
+      const timer = setTimeout(check, msLeft + 1000);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+  return ended;
+}
 
 type LtdPlan = {
   name: string;
@@ -20,6 +62,8 @@ type LtdPlan = {
   listPrice: string;
   features: string[];
   recommended?: boolean;
+  /** MYFUNDBOX payment page for this plan. "Select plan" goes straight here. */
+  checkoutUrl: string;
 };
 
 const LTD_PLANS: LtdPlan[] = [
@@ -28,7 +72,13 @@ const LTD_PLANS: LtdPlan[] = [
     price: '€149',
     laterPrice: '€199',
     listPrice: '€99 / year',
-    features: ['150 e-invoices per month, every month', '1 user', 'Future updates to Start features included'],
+    checkoutUrl: 'https://pay.myfundbox.com/OVP/?token=NH169ErmrwthLl46PeHz4w',
+    features: [
+      '150 e-invoices per month, every month',
+      'Unused e-invoices carry forward',
+      '1 user',
+      'Future updates to Start features included',
+    ],
   },
   {
     name: 'LTD Business',
@@ -36,6 +86,7 @@ const LTD_PLANS: LtdPlan[] = [
     laterPrice: '€499',
     listPrice: '€290 / year',
     recommended: true,
+    checkoutUrl: 'https://pay.myfundbox.com/OVP/?token=CVyo8ZVH2F-E7qNZDJ_3SA',
     features: [
       'Everything in the Start plan, for life',
       '500 e-invoices per month, every month',
@@ -48,6 +99,7 @@ const LTD_PLANS: LtdPlan[] = [
     price: '€899',
     laterPrice: '€1,299',
     listPrice: '€790 / year',
+    checkoutUrl: 'https://pay.myfundbox.com/OVP/?token=oi1F2MaxMMENN4mXgUEzSA',
     features: [
       'Everything in the Business plan, for life',
       '2,500 e-invoices per month, every month',
@@ -75,13 +127,13 @@ export function LtdPlanCards() {
           <h2 className="text-xl font-semibold text-fg">{p.name}</h2>
           <p className="mt-5 flex items-baseline gap-2">
             <span className="font-display text-5xl text-fg">{p.price}</span>
-            <span className="text-muted">one-time</span>
+            <span className="text-muted">one-time, excl. VAT</span>
           </p>
           <p className="mt-2 text-sm text-muted">
             Later price {p.laterPrice} · list price {p.listPrice}
           </p>
           <CheckList className="mt-7 flex-1" items={p.features} />
-          <ButtonLink to={LINKS.signIn} size="md" variant={p.recommended ? 'primary' : 'ghost'} className="mt-8 w-full">
+          <ButtonLink to={p.checkoutUrl} size="md" variant={p.recommended ? 'primary' : 'ghost'} className="mt-8 w-full">
             Select plan
           </ButtonLink>
         </article>

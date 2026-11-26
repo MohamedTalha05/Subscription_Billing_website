@@ -1,14 +1,26 @@
 /**
- * Landing page for LTD (lifetime deal) customers, sent through the email campaign.
+ * LTD funnel, step 1 of 3: Introduction (problem + solution + compliance context).
+ * Then /ltd/benefits/ (features, product demonstration, advantages) and /ltd/pricing/ (offer, terms,
+ * upgrade). The upgrade itself happens inside the app.
  *
  * Deliberately hidden: it is marked noindex in src/seo/routes.ts (so it is left out of
  * sitemap.xml, llms.txt and llms-full.txt) and nothing on the website links to it.
  * Keep it that way: don't add it to NAV or FOOTER_COLUMNS in src/config.ts.
  */
-import { Clock, FileCheck2, Repeat, ShieldCheck } from 'lucide-react';
+import { FileCheck2, FileWarning, Inbox, Repeat, ScanLine } from 'lucide-react';
 import { BrowserFrame, ButtonLink, CheckList, CtaPanel, Eyebrow, SCREENS, SectionHeader } from '../components/ui';
-import { StatusPill } from '../components/einvoicing';
-import { LTD_PRICING_PATH } from '../components/LtdPlans';
+import { DeadlineStrip, StatusPill } from '../components/einvoicing';
+import {
+  LTD_ENDED_NOTE,
+  LTD_OFFER_ENDS_TEXT,
+  LTD_PRICE_NOTE,
+  LTD_PRICING_PATH,
+  useLtdOfferEnded,
+} from '../components/LtdPlans';
+import { MANDATE_TIMELINE } from '../content/eInvoicing';
+
+/** The three dates that matter to an LTD customer, from the site-wide mandate timeline. */
+const KEY_DATES = MANDATE_TIMELINE.filter((s) => ['2025', '2027', '2028'].includes(s.year));
 
 /**
  * "Explore the Module" stays on this page. LTD pages never link to the public product or pricing
@@ -16,31 +28,37 @@ import { LTD_PRICING_PATH } from '../components/LtdPlans';
  */
 const MODULES = '/ltd/#ltd-modules';
 
+/**
+ * LTD customers already get their invoices as PDFs from their MYFUNDBOX account, so the case here is
+ * not "stop invoicing by hand" but "a PDF stops being enough for German B2B invoices".
+ * Dates follow the mandate timeline used across the site (src/content/eInvoicing.ts).
+ */
 const PAINS = [
   {
-    icon: Clock,
-    title: 'Hours lost every month',
-    desc: 'Copying customer details, line items and VAT into an invoice template, one invoice at a time.',
+    icon: FileWarning,
+    title: 'A PDF is not an e-invoice',
+    desc: 'An e-invoice is structured data, XRechnung or ZUGFeRD, that software can read and check. A PDF, even one generated automatically, doesn’t count.',
   },
   {
-    icon: Repeat,
-    title: 'Recurring work done by hand',
-    desc: 'The same customers, the same amounts, every month. Easy to forget one, easy to send one twice.',
+    icon: ScanLine,
+    title: 'A PDF means extra work for your customer',
+    desc: 'Their accounting software reads e-invoices automatically. A PDF has to be typed in or scanned on their side.',
   },
   {
-    icon: ShieldCheck,
-    title: 'PDFs won’t be enough for German B2B',
-    desc: 'German businesses must be able to receive e-invoices since 2025, and issuing them becomes mandatory from 2027–2028.',
+    icon: Inbox,
+    title: 'Your customers can already receive them',
+    desc: 'Every German business has had to accept e-invoices since 2025, so more of your customers will ask for XRechnung or ZUGFeRD instead of a PDF.',
   },
 ];
 
 const STEPS = [
-  { title: 'Choose your LTD plan', desc: 'Pick Start, Business or Scale. You pay once, and your e-invoice allowance renews every month.' },
-  { title: 'Add your customers and plans', desc: 'Enter customer details once, or set up the plans you bill every month.' },
-  { title: 'Let invoices go out on their own', desc: 'Renewals are invoiced automatically, and e-invoices are checked before they are generated.' },
+  { title: 'Choose your LTD plan', desc: 'Pick Start, Business or Scale, and buy with the same email as your Subscription Billing account. You pay once, your allowance renews every month and unused e-invoices carry forward.' },
+  { title: 'Connect your MYFUNDBOX account', desc: 'The invoices you already create are picked up for you, so there is nothing to type in again.' },
+  { title: 'Send e-invoices instead of PDFs', desc: 'Each invoice becomes XRechnung or ZUGFeRD and is checked against EN 16931 before it goes out.' },
 ];
 
 export default function LtdPage() {
+  const ended = useLtdOfferEnded();
   return (
     <>
       <section className="container-x grid items-center gap-14 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1fr_1.1fr] lg:gap-12 lg:pt-24">
@@ -52,11 +70,11 @@ export default function LtdPage() {
             <Eyebrow tone="muted">For LTD customers</Eyebrow>
           </div>
           <h1 className="font-display mt-5 text-[2.5rem] leading-[1.06] sm:text-[3.25rem] lg:text-[3.5rem]">
-            Still generating invoices manually?
+            Still sending PDF invoices?
           </h1>
           <p className="mt-6 max-w-[34rem] text-lg leading-relaxed sm:text-[1.1875rem]">
-            Meet E-Invoicing and Subscription Billing. Automate your invoice generation, bill recurring customers on
-            schedule, and send e-invoices that meet German rules, without changing your accounting software.
+            Your MYFUNDBOX account already creates your invoices. E-Invoicing turns them into XRechnung and ZUGFeRD
+            e-invoices that meet German rules, so you are ready before PDFs stop being enough for business customers.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink to={MODULES}>Explore the Module</ButtonLink>
@@ -64,7 +82,7 @@ export default function LtdPage() {
               See LTD Pricing
             </ButtonLink>
           </div>
-          <p className="mt-4 text-sm text-muted">LTD plans from €149, paid once</p>
+          <p className="mt-4 text-sm text-muted">{ended ? LTD_ENDED_NOTE : LTD_PRICE_NOTE}</p>
         </div>
         <BrowserFrame
           src={SCREENS.eInvoicingDashboard}
@@ -74,7 +92,7 @@ export default function LtdPage() {
       </section>
 
       <section className="container-x py-20 sm:py-24" aria-labelledby="ltd-pains">
-        <SectionHeader eyebrow="Why switch" title={<span id="ltd-pains">Manual invoicing doesn’t scale</span>} />
+        <SectionHeader eyebrow="Why switch" title={<span id="ltd-pains">Why a PDF is no longer enough</span>} />
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
           {PAINS.map(({ icon: Icon, title, desc }) => (
             <article key={title} className="bg-surface p-7">
@@ -85,6 +103,29 @@ export default function LtdPage() {
               <p className="mt-2.5 leading-relaxed">{desc}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line" aria-labelledby="ltd-compliance">
+        <div className="container-x py-20 sm:py-24">
+          <SectionHeader
+            eyebrow="Compliance context"
+            title={<span id="ltd-compliance">What the German e-invoicing mandate means for you</span>}
+            lead="The rules apply to invoices between businesses in Germany. Here is when each step takes effect."
+          />
+          <ol className="mt-14 grid gap-6 md:grid-cols-3">
+            {KEY_DATES.map((s) => (
+              <li key={s.year} className="card flex flex-col p-7">
+                <span className="font-display text-3xl text-mint">{s.year}</span>
+                <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
+                <p className="mt-2.5 flex-1 leading-relaxed">{s.body}</p>
+                <p className="mt-5 font-mono text-xs uppercase tracking-wider text-muted">{s.appliesTo}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6">
+            <DeadlineStrip withLink={false} />
+          </div>
         </div>
       </section>
 
@@ -155,10 +196,14 @@ export default function LtdPage() {
 
       <CtaPanel
         eyebrow="For LTD customers"
-        title="Stop typing invoices. Start sending them automatically."
-        subtitle="LTD plans start at €149, paid once, and your monthly e-invoice allowance renews every month."
+        title="Keep your invoices. Send them as e-invoices."
+        subtitle={
+          ended
+            ? `${LTD_ENDED_NOTE} Your account and your lifetime deal stay exactly as they are.`
+            : `LTD plans start at €149, paid once (excl. VAT). Your e-invoice allowance renews every month and unused e-invoices carry forward. Offer ends ${LTD_OFFER_ENDS_TEXT}.`
+        }
         primary={{ label: 'See LTD Pricing', to: LTD_PRICING_PATH }}
-        secondary={{ label: 'Why Automate Invoicing', to: '/ltd/benefits/' }}
+        secondary={{ label: 'See the Benefits', to: '/ltd/benefits/' }}
       />
     </>
   );

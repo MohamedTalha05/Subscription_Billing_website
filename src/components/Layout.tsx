@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { LtdFooter, LtdHeader, isLtdPath } from './LtdChrome';
 import { SeoSync } from '../seo/SeoSync';
 import { LangContext, langFromPath } from '../i18n';
 
@@ -21,6 +22,8 @@ function ScrollManager() {
 export function Layout() {
   const { pathname } = useLocation();
   const lang = langFromPath(pathname);
+  // LTD campaign pages show only the LTD offer: their own header and footer, no site menus.
+  const ltd = isLtdPath(pathname);
   return (
     <LangContext.Provider value={lang}>
     <div className="flex min-h-screen flex-col overflow-x-clip bg-canvas">
@@ -32,11 +35,11 @@ export function Layout() {
       </a>
       <ScrollManager />
       <SeoSync />
-      <Header />
+      {ltd ? <LtdHeader /> : <Header />}
       <main id="main" className="flex-1">
         <Outlet />
       </main>
-      <Footer />
+      {ltd ? <LtdFooter /> : <Footer />}
     </div>
     </LangContext.Provider>
   );

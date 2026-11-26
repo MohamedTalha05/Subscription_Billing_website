@@ -1,8 +1,17 @@
 import { Link } from 'react-router-dom';
 
-export function Logo({ onClick }: { onClick?: () => void }) {
+export function Logo({
+  onClick,
+  to = '/',
+  label = 'Subscription Billing home',
+}: {
+  onClick?: () => void;
+  /** Where the logo links. The LTD pages point it at /ltd/ so it never leads to the public site. */
+  to?: string;
+  label?: string;
+}) {
   return (
-    <Link to="/" onClick={onClick} className="flex items-center gap-2.5" aria-label="Subscription Billing home">
+    <Link to={to} onClick={onClick} className="flex items-center gap-2.5" aria-label={label}>
       <span className="flex h-10 w-12 shrink-0 items-center justify-center rounded-lg bg-[#eaf5f2] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
         <img src="/logo.png" alt="" width={40} height={29} className="h-[29px] w-10" decoding="async" />
       </span>
