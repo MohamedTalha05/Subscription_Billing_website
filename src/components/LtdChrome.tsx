@@ -14,6 +14,7 @@ import { Logo } from './Logo';
 import { ButtonLink } from './ui';
 import { CONTACT, LINKS } from '../config';
 import { useLtdOfferEnded } from './LtdPlans';
+import { openCookieSettings } from './LtdAnalytics';
 
 const LTD_NAV = [
   { to: '/ltd/', label: 'Introduction' },
@@ -87,6 +88,12 @@ export function LtdFooter() {
           <NavLink to="/terms/" className="transition hover:text-fg">
             Terms & Conditions
           </NavLink>
+          <NavLink to="/cookies/" className="transition hover:text-fg">
+            Cookie Policy
+          </NavLink>
+          <button type="button" onClick={openCookieSettings} className="transition hover:text-fg">
+            Cookie settings
+          </button>
         </nav>
       </div>
     </footer>

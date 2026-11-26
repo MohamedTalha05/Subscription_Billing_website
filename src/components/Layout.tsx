@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { LtdFooter, LtdHeader, isLtdPath } from './LtdChrome';
+import { LtdAnalytics } from './LtdAnalytics';
 import { SeoSync } from '../seo/SeoSync';
 import { LangContext, langFromPath } from '../i18n';
 
@@ -40,6 +41,8 @@ export function Layout() {
         <Outlet />
       </main>
       {ltd ? <LtdFooter /> : <Footer />}
+      {/* Microsoft Clarity, on the LTD pages only and only after consent. */}
+      <LtdAnalytics active={ltd} />
     </div>
     </LangContext.Provider>
   );
