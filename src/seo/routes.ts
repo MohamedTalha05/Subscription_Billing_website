@@ -272,6 +272,16 @@ export const SITE_ROUTES: RouteMeta[] = [
     noindex: true,
   },
   {
+    // LTD landing page for US customers: one self-contained page with its own pricing section.
+    // Hidden like /ltd/: noindex, not in header or footer.
+    path: '/ltd/us/',
+    name: 'E-Invoicing LTD (US)',
+    title: 'Stop Creating Invoices the Hard Way | MYFUNDBOX E-Invoicing LTD',
+    description:
+      'Turn the invoice data already in MYFUNDBOX into validated, structured electronic invoices. E-Invoicing LTD from €149, one-time payment, no monthly subscription.',
+    noindex: true,
+  },
+  {
     // Second LTD email ("Why create invoices manually?"). Hidden like /ltd/: noindex, not in header or footer.
     path: '/ltd/benefits/',
     name: 'LTD benefits',
@@ -296,6 +306,17 @@ export const SITE_ROUTES: RouteMeta[] = [
 /* ---------- German pages ---------- */
 
 const DE_ROUTES: RouteMeta[] = [
+  {
+    // German LTD landing page (src/pages/LtdDePage.tsx). Hidden like /ltd/: noindex, not in the
+    // header, footer, sitemap or llms files; only the LTD pages and emails link here.
+    path: '/de/ltd/',
+    name: 'E-Rechnung LTD',
+    title: 'E-Rechnung LTD für MYFUNDBOX-Kunden: ab 149 € einmalig',
+    description:
+      'XRechnung und ZUGFeRD aus Ihren MYFUNDBOX-Rechnungen, geprüft nach EN 16931. LTD ab 149 € (zzgl. MwSt.), einmalig, ohne monatliches Abo. Angebot bis 15. Dezember.',
+    lang: 'de',
+    noindex: true,
+  },
   {
     path: '/de/e-rechnung/',
     name: 'E-Rechnung',

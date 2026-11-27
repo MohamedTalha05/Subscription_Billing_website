@@ -1,5 +1,5 @@
 /**
- * Microsoft Clarity on the LTD campaign pages (/ltd/, /ltd/benefits/, /ltd/pricing/), and nowhere else.
+ * Microsoft Clarity on the LTD campaign pages (/ltd/, /ltd/benefits/, /ltd/pricing/, /de/ltd/), and nowhere else.
  *
  * Clarity sets cookies and records sessions, so under § 25 TDDDG and Art. 6(1)(a) GDPR it may only run
  * after the visitor agrees. Nothing is loaded from Microsoft until "Accept" is chosen in the banner.
@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLang } from '../i18n';
 
 const CLARITY_ID = 'zjhy6ra6o2';
 const STORAGE_KEY = 'sb-ltd-analytics-consent';
@@ -78,7 +79,25 @@ export function openCookieSettings() {
 let running = false;
 
 /** Rendered on every page by Layout; `active` is true on the LTD pages. */
+const BANNER = {
+  en: {
+    title: 'Help us improve this page?',
+    body: 'With your consent, we use Microsoft Clarity on these LTD offer pages to see how visitors use them (clicks, scrolling and session recordings). Clarity sets cookies and sends usage data to Microsoft. You can change your choice at any time under “Cookie settings”.',
+    policy: 'Cookie Policy',
+    accept: 'Accept',
+    decline: 'Decline',
+  },
+  de: {
+    title: 'Helfen Sie uns, diese Seite zu verbessern?',
+    body: 'Mit Ihrer Einwilligung nutzen wir Microsoft Clarity auf diesen LTD-Angebotsseiten, um zu sehen, wie Besucher sie nutzen (Klicks, Scrollen und Sitzungsaufzeichnungen). Clarity setzt Cookies und überträgt Nutzungsdaten an Microsoft. Sie können Ihre Wahl jederzeit unter „Cookie-Einstellungen“ ändern.',
+    policy: 'Cookie-Richtlinie',
+    accept: 'Akzeptieren',
+    decline: 'Ablehnen',
+  },
+};
+
 export function LtdAnalytics({ active }: { active: boolean }) {
+  const t = BANNER[useLang()];
   // undefined until mounted, so the prerendered HTML never contains the banner.
   const [choice, setChoice] = useState<Choice | null | undefined>(undefined);
   const [bannerOpen, setBannerOpen] = useState(false);
@@ -125,14 +144,12 @@ export function LtdAnalytics({ active }: { active: boolean }) {
       className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-2xl rounded-2xl border border-line bg-surface p-6 shadow-2xl"
     >
       <p id="ltd-consent-title" className="font-semibold text-fg">
-        Help us improve this page?
+        {t.title}
       </p>
       <p className="mt-2 text-sm leading-relaxed">
-        With your consent, we use Microsoft Clarity on these LTD offer pages to see how visitors use them (clicks,
-        scrolling and session recordings). Clarity sets cookies and sends usage data to Microsoft. You can change your
-        choice at any time under “Cookie settings”.{' '}
+        {t.body}{' '}
         <Link to="/cookies/" className="link-mint">
-          Cookie Policy
+          {t.policy}
         </Link>
       </p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
@@ -141,14 +158,14 @@ export function LtdAnalytics({ active }: { active: boolean }) {
           onClick={() => decide('granted')}
           className="h-11 flex-1 rounded-lg border border-line bg-surface-2 px-5 font-semibold text-fg transition hover:border-mint/60"
         >
-          Accept
+          {t.accept}
         </button>
         <button
           type="button"
           onClick={() => decide('denied')}
           className="h-11 flex-1 rounded-lg border border-line bg-surface-2 px-5 font-semibold text-fg transition hover:border-mint/60"
         >
-          Decline
+          {t.decline}
         </button>
       </div>
     </div>

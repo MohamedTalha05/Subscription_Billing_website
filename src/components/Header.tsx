@@ -25,7 +25,7 @@ function useDismiss(open: boolean, ref: React.RefObject<HTMLElement | null>, clo
 }
 
 /** United Kingdom flag. Inline SVG because flag emoji don't render on Windows. */
-function FlagGB() {
+export function FlagGB() {
   const clip = `gb-clip-${useId().replace(/:/g, '')}`;
   return (
     <svg viewBox="0 0 60 30" className="h-[14px] w-[22px] shrink-0 rounded-[2px]" aria-hidden="true" focusable="false">
@@ -42,7 +42,7 @@ function FlagGB() {
 }
 
 /** German flag. */
-function FlagDE() {
+export function FlagDE() {
   return (
     <svg viewBox="0 0 5 3" className="h-[14px] w-[22px] shrink-0 rounded-[2px]" aria-hidden="true" focusable="false">
       <rect width="5" height="1" y="0" fill="#000" />

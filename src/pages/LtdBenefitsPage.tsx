@@ -9,10 +9,9 @@
  * sitemap.xml, llms.txt and llms-full.txt) and nothing on the website links to it.
  * Keep it that way: don't add it to NAV or FOOTER_COLUMNS in src/config.ts.
  */
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { Check, FileCheck2, FileText, LayoutList, Link2, Play, RefreshCw, Repeat, X } from 'lucide-react';
-import { ButtonLink, CtaPanel, Eyebrow, SCREENS, SectionHeader } from '../components/ui';
+import { Check, FileCheck2, FileText, LayoutList, Link2, RefreshCw, Repeat, X } from 'lucide-react';
+import { ButtonLink, CtaPanel, Eyebrow, SectionHeader } from '../components/ui';
+import { LtdDemoVideo } from '../components/LtdDemoVideo';
 import {
   LTD_ENDED_NOTE,
   LTD_OFFER_ENDS_TEXT,
@@ -34,63 +33,6 @@ const DEMO_STEPS = [
   { title: 'Generated', desc: 'The invoice becomes XRechnung or ZUGFeRD, from the same data you already entered.' },
   { title: 'Sent', desc: 'Ready invoices go to your customer with one click, and the status shows when they are delivered.' },
 ];
-
-/** Product demo video on YouTube (https://www.youtube.com/watch?v=6Rzr7LUQvzU). */
-const DEMO_VIDEO_ID = '6Rzr7LUQvzU';
-
-/**
- * The demo video, loaded only when the visitor asks for it. Until then it shows our own dashboard
- * screenshot with a play button, so nothing is requested from YouTube (no cookies, no IP sent to Google)
- * before a click. The site sets no non-essential cookies without consent; keep it that way.
- * Playback uses youtube-nocookie.com. "See It in Action" in the hero (#ltd-demo) also starts it.
- */
-function DemoVideo() {
-  const { hash } = useLocation();
-  const [playing, setPlaying] = useState(false);
-  useEffect(() => {
-    if (hash === '#ltd-demo') setPlaying(true);
-  }, [hash]);
-
-  return (
-    <figure className="mx-auto mt-14 max-w-[1180px] overflow-hidden rounded-2xl border border-line bg-[#13302a] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)]">
-      <div className="relative aspect-video w-full">
-        {playing ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}?autoplay=1&rel=0&modestbranding=1`}
-            title="E-Invoicing product demo"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            className="group absolute inset-0 h-full w-full"
-            aria-label="Play the E-Invoicing product demo video (loads from YouTube)"
-          >
-            <img
-              src={SCREENS.eInvoicingDashboard}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full bg-white object-cover object-top"
-            />
-            <span className="absolute inset-0 bg-black/35 transition group-hover:bg-black/25" aria-hidden="true" />
-            <span className="absolute inset-0 flex flex-col items-center justify-center gap-4" aria-hidden="true">
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-mint text-[#0b1f1b] shadow-lg transition group-hover:scale-105">
-                <Play size={34} fill="currentColor" className="ml-1" />
-              </span>
-              <span className="rounded-full bg-black/60 px-4 py-1.5 text-sm font-medium text-white">
-                Watch the demo · plays from YouTube
-              </span>
-            </span>
-          </button>
-        )}
-      </div>
-    </figure>
-  );
-}
 
 const FEATURES = [
   {
@@ -195,7 +137,7 @@ export default function LtdBenefitsPage() {
             title={<span id="ltd-demo">From invoice to e-invoice, on one screen</span>}
             lead="Watch E-Invoicing at work. Every invoice moves through the same four steps."
           />
-          <DemoVideo />
+          <LtdDemoVideo playOnHash="#ltd-demo" className="mx-auto mt-14 max-w-[1180px]" />
           <ol className="mx-auto mt-10 grid max-w-[1180px] gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {DEMO_STEPS.map((s, i) => (
               <li key={s.title} className="card p-6">

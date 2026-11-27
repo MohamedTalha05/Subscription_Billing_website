@@ -55,8 +55,10 @@ export function useLtdOfferEnded(): boolean {
   return ended;
 }
 
-type LtdPlan = {
+export type LtdPlan = {
   name: string;
+  /** E-invoices included each month (renews monthly; unused ones carry forward). */
+  perMonth: number;
   price: string;
   laterPrice: string;
   listPrice: string;
@@ -66,9 +68,11 @@ type LtdPlan = {
   checkoutUrl: string;
 };
 
-const LTD_PLANS: LtdPlan[] = [
+/** Also used by the German LTD page (src/pages/LtdDePage.tsx), so prices and checkout links stay in one place. */
+export const LTD_PLANS: LtdPlan[] = [
   {
     name: 'LTD Start',
+    perMonth: 150,
     price: '€149',
     laterPrice: '€199',
     listPrice: '€99 / year',
@@ -82,6 +86,7 @@ const LTD_PLANS: LtdPlan[] = [
   },
   {
     name: 'LTD Business',
+    perMonth: 500,
     price: '€349',
     laterPrice: '€499',
     listPrice: '€290 / year',
@@ -96,6 +101,7 @@ const LTD_PLANS: LtdPlan[] = [
   },
   {
     name: 'LTD Scale',
+    perMonth: 2500,
     price: '€899',
     laterPrice: '€1,299',
     listPrice: '€790 / year',
@@ -109,7 +115,11 @@ const LTD_PLANS: LtdPlan[] = [
   },
 ];
 
-export function LtdPlanCards() {
+/**
+ * The three LTD plan cards. `tags` adds an extra label to a plan by name (e.g. the US page marks
+ * LTD Start "Best for small businesses"); prices, limits and checkout links always come from LTD_PLANS.
+ */
+export function LtdPlanCards({ tags = {} }: { tags?: Record<string, string> }) {
   return (
     <div className="mx-auto grid max-w-6xl items-stretch gap-6 lg:grid-cols-3">
       {LTD_PLANS.map((p) => (
@@ -119,9 +129,9 @@ export function LtdPlanCards() {
             p.recommended ? 'border-mint/60 bg-highlight/30 shadow-[0_0_0_1px_rgba(94,234,212,0.25)]' : 'border-line bg-surface'
           }`}
         >
-          {p.recommended && (
+          {(p.recommended || tags[p.name]) && (
             <span className="mb-4 w-fit rounded-full bg-mint/15 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-mint">
-              Recommended
+              {tags[p.name] ?? 'Recommended'}
             </span>
           )}
           <h2 className="text-xl font-semibold text-fg">{p.name}</h2>

@@ -27,6 +27,8 @@ import NotFoundPage from './pages/NotFoundPage';
 import LtdPage from './pages/LtdPage';
 import LtdBenefitsPage from './pages/LtdBenefitsPage';
 import LtdPricingPage from './pages/LtdPricingPage';
+import LtdDePage from './pages/LtdDePage';
+import LtdUsPage from './pages/LtdUsPage';
 import { REDIRECTS } from './seo/routes';
 
 /**
@@ -64,6 +66,8 @@ export default function App() {
         <Route path="ltd" element={<LtdPage />} />
         <Route path="ltd/benefits" element={<LtdBenefitsPage />} />
         <Route path="ltd/pricing" element={<LtdPricingPage />} />
+        <Route path="de/ltd" element={<LtdDePage />} />
+        <Route path="ltd/us" element={<LtdUsPage />} />
         {Object.entries(REDIRECTS).map(([from, to]) => (
           <Route key={from} path={from.replace(/^\/|\/$/g, '')} element={<Navigate to={to} replace />} />
         ))}
