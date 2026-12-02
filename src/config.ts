@@ -117,6 +117,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavLinkItem[] }[] = [
     links: [
       { label: 'About', to: '/about/' },
       { label: 'Contact', to: '/contact/' },
+      { label: 'Startup Program', to: '/startup-program/' },
       { label: 'Book a Demo', to: LINKS.demo },
       { label: 'Sign In', to: LINKS.signIn },
     ],
@@ -156,6 +157,7 @@ export const NAV_DE: Record<string, { label: string; desc?: string }> = {
   'Security & Compliance': { label: 'Sicherheit & Compliance' },
   About: { label: 'Über uns' },
   Contact: { label: 'Kontakt' },
+  'Startup Program': { label: 'Startup-Programm' },
   'Book a Demo': { label: 'Demo buchen' },
   'Sign In': { label: 'Anmelden' },
   Impressum: { label: 'Impressum' },

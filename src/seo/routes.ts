@@ -10,6 +10,7 @@
 import { PRICING_FAQ } from '../content/pricingFaq';
 import { COMPLIANCE_FAQ, EINVOICING_FAQ, EINVOICING_PRICING_FAQ, MANDATE_REVIEWED } from '../content/eInvoicing';
 import { HOME_FAQ } from '../content/homeFaq';
+import { STARTUP_FAQ } from '../content/startupProgram';
 import { DE_CONTENT } from '../content/eInvoicing.de';
 import { TRANSLATIONS, type Lang } from '../i18n';
 import { COMBINED_PRICING } from '../config';
@@ -214,6 +215,17 @@ export const SITE_ROUTES: RouteMeta[] = [
     pageType: 'AboutPage',
   },
   {
+    path: '/startup-program/',
+    name: 'Startup Program',
+    title: 'Startup Program: 1 Year of Free Subscription Billing',
+    description:
+      'Early-stage SaaS and subscription startups get Subscription Billing free for a year, up to $100,000 processed, then 50% off in year two. Apply online.',
+    llms: 'Company',
+    changefreq: 'monthly',
+    priority: 0.7,
+    schema: () => [faqPage('/startup-program/', STARTUP_FAQ.en)],
+  },
+  {
     path: '/contact/',
     name: 'Contact',
     title: 'Book a Demo or Contact Sales | Subscription Billing',
@@ -316,6 +328,18 @@ const DE_ROUTES: RouteMeta[] = [
       'XRechnung und ZUGFeRD aus Ihren MYFUNDBOX-Rechnungen, geprüft nach EN 16931. LTD ab 149 € (zzgl. MwSt.), einmalig, ohne monatliches Abo. Angebot bis 15. Dezember.',
     lang: 'de',
     noindex: true,
+  },
+  {
+    path: '/de/startup-program/',
+    name: 'Startup-Programm',
+    title: 'Startup-Programm: 1 Jahr Subscription Billing kostenlos',
+    description:
+      'SaaS- und Abo-Startups erhalten Subscription Billing ein Jahr kostenlos (bis 100.000 $ Umsatz), danach 50 % Rabatt im zweiten Jahr. Jetzt online bewerben.',
+    lang: 'de',
+    llms: 'Company',
+    changefreq: 'monthly',
+    priority: 0.6,
+    schema: () => [faqPage('/de/startup-program/', STARTUP_FAQ.de)],
   },
   {
     path: '/de/e-rechnung/',
