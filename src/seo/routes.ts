@@ -10,7 +10,7 @@
 import { PRICING_FAQ } from '../content/pricingFaq';
 import { COMPLIANCE_FAQ, EINVOICING_FAQ, EINVOICING_PRICING_FAQ, MANDATE_REVIEWED } from '../content/eInvoicing';
 import { HOME_FAQ } from '../content/homeFaq';
-import { STARTUP_FAQ } from '../content/startupProgram';
+import { SMB_FAQ } from '../content/smallBusiness';
 import { DE_CONTENT } from '../content/eInvoicing.de';
 import { TRANSLATIONS, type Lang } from '../i18n';
 import { COMBINED_PRICING } from '../config';
@@ -215,15 +215,15 @@ export const SITE_ROUTES: RouteMeta[] = [
     pageType: 'AboutPage',
   },
   {
-    path: '/startup-program/',
-    name: 'Startup Program',
-    title: 'Startup Program: 1 Year of Free Subscription Billing',
+    path: '/small-business/',
+    name: 'Small Business Edition',
+    title: 'Small Business Edition: First Year of Subscription Billing Free',
     description:
-      'Early-stage SaaS and subscription startups get Subscription Billing free for a year, up to $100,000 processed, then 50% off in year two. Apply online.',
+      'A separate edition of Subscription Billing for smaller businesses: free for the first year up to $100,000 processed, then 50% off in year two. Apply online.',
     llms: 'Company',
     changefreq: 'monthly',
     priority: 0.7,
-    schema: () => [faqPage('/startup-program/', STARTUP_FAQ.en)],
+    schema: () => [faqPage('/small-business/', SMB_FAQ.en)],
   },
   {
     path: '/contact/',
@@ -330,16 +330,16 @@ const DE_ROUTES: RouteMeta[] = [
     noindex: true,
   },
   {
-    path: '/de/startup-program/',
-    name: 'Startup-Programm',
-    title: 'Startup-Programm: 1 Jahr Subscription Billing kostenlos',
+    path: '/de/small-business/',
+    name: 'Small Business Edition',
+    title: 'Small Business Edition: Subscription Billing 1 Jahr kostenlos',
     description:
-      'SaaS- und Abo-Startups erhalten Subscription Billing ein Jahr kostenlos (bis 100.000 $ Umsatz), danach 50 % Rabatt im zweiten Jahr. Jetzt online bewerben.',
+      'Eine eigene Edition von Subscription Billing für kleinere Unternehmen: im ersten Jahr kostenlos bis 100.000 $ Umsatz, danach 50 % Rabatt. Jetzt online bewerben.',
     lang: 'de',
     llms: 'Company',
     changefreq: 'monthly',
     priority: 0.6,
-    schema: () => [faqPage('/de/startup-program/', STARTUP_FAQ.de)],
+    schema: () => [faqPage('/de/small-business/', SMB_FAQ.de)],
   },
   {
     path: '/de/e-rechnung/',
@@ -414,6 +414,9 @@ export const NOT_FOUND: RouteMeta = {
 /** Old addresses that now live elsewhere. The prerenderer writes a redirect page for each. */
 export const REDIRECTS: Record<string, string> = {
   '/features/': '/subscription-billing/',
+  // The Startup Program became the Small Business Edition.
+  '/startup-program/': '/small-business/',
+  '/de/startup-program/': '/de/small-business/',
 };
 
 /** "/pricing", "/pricing/" and "/pricing/index.html" all normalise to "/pricing/". */

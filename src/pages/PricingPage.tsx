@@ -4,6 +4,7 @@ import { Check, Minus } from 'lucide-react';
 import { BrowserFrame, ButtonLink, CtaPanel, SCREENS, SectionHeader } from '../components/ui';
 import { COMBINED_PRICING, LINKS } from '../config';
 import { PLANS, type Plan } from '../content/plans';
+import { SMB, SMB_PATH } from '../content/smallBusiness';
 import { PRICING_FAQ } from '../content/pricingFaq';
 import { EInvoicingPlanCards, FaqList } from '../components/einvoicing';
 import {
@@ -348,6 +349,32 @@ function Faq() {
 
 /* ---------------- Subscription Billing plans ---------------- */
 
+/** The Small Business Edition: a separate edition with its own limits, on its own page. */
+function SmallBusinessCallout() {
+  const c = SMB.en.pricingCallout;
+  return (
+    <section className="container-x" aria-labelledby="smb-callout">
+      <div className="flex flex-col gap-6 rounded-2xl border border-mint/50 bg-highlight/30 p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+        <div className="max-w-3xl">
+          <p className="eyebrow">{c.eyebrow}</p>
+          <h3 id="smb-callout" className="font-display mt-3 text-2xl sm:text-[1.75rem]">
+            {c.title}
+          </h3>
+          <p className="mt-3 leading-relaxed">{c.text}</p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+          <ButtonLink to={SMB_PATH.en} size="md">
+            {c.cta}
+          </ButtonLink>
+          <ButtonLink to={`${SMB_PATH.en}#apply`} size="md" variant="ghost">
+            {SMB.en.apply}
+          </ButtonLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function BillingPlans() {
   const [billing, setBilling] = useState<Billing>('annual');
   return (
@@ -361,6 +388,7 @@ function BillingPlans() {
           <PlanCard key={p.name} plan={p} billing={billing} />
         ))}
       </section>
+      <SmallBusinessCallout />
       <section className="container-x pt-8 sm:pt-12">
         <BrowserFrame
           src={SCREENS.billing}

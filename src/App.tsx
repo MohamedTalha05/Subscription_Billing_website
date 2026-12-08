@@ -29,7 +29,7 @@ import LtdBenefitsPage from './pages/LtdBenefitsPage';
 import LtdPricingPage from './pages/LtdPricingPage';
 import LtdDePage from './pages/LtdDePage';
 import LtdUsPage from './pages/LtdUsPage';
-import StartupProgramPage from './pages/StartupProgramPage';
+import SmallBusinessPage from './pages/SmallBusinessPage';
 import { REDIRECTS } from './seo/routes';
 
 /**
@@ -58,14 +58,14 @@ export default function App() {
         <Route path="de/e-rechnung" element={<EInvoicingPage />} />
         <Route path="de/e-rechnungspflicht" element={<CompliancePage />} />
         <Route path="de/e-rechnung-fuer-kmu" element={<SolutionsBusinessesPage />} />
-        <Route path="de/startup-program" element={<StartupProgramPage />} />
+        <Route path="de/small-business" element={<SmallBusinessPage />} />
         <Route path="security" element={<SecurityPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="impressum" element={<ImpressumPage />} />
         <Route path="terms" element={<TermsPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
         {/* Hidden email-campaign pages (noindex, not linked from the site). */}
-        <Route path="startup-program" element={<StartupProgramPage />} />
+        <Route path="small-business" element={<SmallBusinessPage />} />
         <Route path="ltd" element={<LtdPage />} />
         <Route path="ltd/benefits" element={<LtdBenefitsPage />} />
         <Route path="ltd/pricing" element={<LtdPricingPage />} />

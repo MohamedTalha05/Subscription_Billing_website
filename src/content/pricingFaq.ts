@@ -5,6 +5,7 @@
  * a single answer without the question around it.
  */
 import { COMBINED_PRICING } from '../config';
+import { SMB_TERMS } from './smallBusiness';
 
 export type Faq = { q: string; a: string };
 
@@ -12,6 +13,10 @@ export const PRICING_FAQ: Faq[] = [
   {
     q: 'How is Subscription Billing priced?',
     a: 'Subscription Billing is priced in flat monthly tiers based on how many active subscriptions you manage: Free covers up to 25, Professional (€9 a month) covers up to 100, and Advanced (€19 a month) covers up to 250. You never pay a percentage of the revenue you process.',
+  },
+  {
+    q: 'Is there a special edition for small businesses?',
+    a: `Yes. The Small Business Edition is a separate edition of Subscription Billing with its own limits: free for the first year for up to ${SMB_TERMS.en.year1Cap} in revenue processed, then ${SMB_TERMS.en.discount} off in the second year for up to ${SMB_TERMS.en.year2Cap}. Small businesses apply online at subscriptionbilling.eu/small-business/.`,
   },
   ...(COMBINED_PRICING
     ? [

@@ -25,7 +25,7 @@ export const TRANSLATIONS: Record<string, string> = {
   '/e-invoicing/': '/de/e-rechnung/',
   '/compliance/': '/de/e-rechnungspflicht/',
   '/solutions/businesses/': '/de/e-rechnung-fuer-kmu/',
-  '/startup-program/': '/de/startup-program/',
+  '/small-business/': '/de/small-business/',
 };
 
 const DE_TO_EN = Object.fromEntries(Object.entries(TRANSLATIONS).map(([en, de]) => [de, en]));

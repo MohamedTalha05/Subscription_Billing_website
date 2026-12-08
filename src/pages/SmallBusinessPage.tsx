@@ -1,10 +1,10 @@
 /**
- * Startup Program: one year of Subscription Billing free for early-stage SaaS and subscription
- * businesses, then 50% off in year two. Startups apply with the form on this page (#apply).
+ * Small Business Edition: a separate edition of Subscription Billing for smaller businesses, with its
+ * own limits (year 1 free, year 2 at 50% off, capped by revenue processed). Businesses apply with the
+ * Microsoft Form in SMB_FORM_URL (#apply). Mentioned on the pricing page.
  *
- * One page in two languages: /startup-program/ and /de/startup-program/ (the language comes from the
- * address, see src/i18n.ts). All copy, terms and the FAQ live in src/content/startupProgram.ts.
- * Startups apply through the Microsoft Form in STARTUP_FORM_URL (same file).
+ * One page in two languages: /small-business/ and /de/small-business/ (the language comes from the
+ * address, see src/i18n.ts). All copy, limits and the FAQ live in src/content/smallBusiness.ts.
  */
 import { useState } from 'react';
 import {
@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import { ButtonLink, CheckList, CtaPanel, Eyebrow, SectionHeader } from '../components/ui';
 import { FaqList } from '../components/einvoicing';
-import { STARTUP, STARTUP_FORM_URL, STARTUP_PATH, type StartupCopy } from '../content/startupProgram';
+import { SMB, SMB_FORM_URL, SMB_PATH, type SmbCopy } from '../content/smallBusiness';
 import { useLang } from '../i18n';
 
 const FEATURE_ICONS = [Repeat, CreditCard, Sparkles, BarChart3, ShieldCheck, Handshake];
@@ -31,20 +31,20 @@ const STEP_ICONS = [ClipboardList, CircleCheck, Handshake, Rocket];
  * requested from Microsoft (no cookies, no IP address sent) before that, as with the YouTube demo on
  * the LTD pages. Responses are emailed to the team by a Power Automate flow on the Microsoft side.
  */
-function ApplicationForm({ f }: { f: StartupCopy['form'] }) {
+function ApplicationForm({ f }: { f: SmbCopy['form'] }) {
   const [open, setOpen] = useState(false);
 
   if (open) {
     return (
       <div className="card overflow-hidden p-0">
         <iframe
-          src={`${STARTUP_FORM_URL}&embed=true`}
+          src={`${SMB_FORM_URL}&embed=true`}
           title={f.frameTitle}
           className="block h-[1200px] max-h-[85vh] min-h-[640px] w-full border-0 bg-white"
           allowFullScreen
         />
         <p className="border-t border-line px-6 py-4 text-sm">
-          <a href={STARTUP_FORM_URL} target="_blank" rel="noopener noreferrer" className="link-mint">
+          <a href={SMB_FORM_URL} target="_blank" rel="noopener noreferrer" className="link-mint">
             {f.newTab}
           </a>
         </p>
@@ -63,7 +63,7 @@ function ApplicationForm({ f }: { f: StartupCopy['form'] }) {
         <button type="button" onClick={() => setOpen(true)} className="btn btn-primary btn-md">
           {f.load}
         </button>
-        <a href={STARTUP_FORM_URL} target="_blank" rel="noopener noreferrer" className="link-mint text-sm">
+        <a href={SMB_FORM_URL} target="_blank" rel="noopener noreferrer" className="link-mint text-sm">
           {f.newTab}
         </a>
       </div>
@@ -72,10 +72,10 @@ function ApplicationForm({ f }: { f: StartupCopy['form'] }) {
   );
 }
 
-export default function StartupProgramPage() {
+export default function SmallBusinessPage() {
   const lang = useLang();
-  const t = STARTUP[lang];
-  const base = STARTUP_PATH[lang];
+  const t = SMB[lang];
+  const base = SMB_PATH[lang];
   const apply = `${base}#apply`;
 
   return (
